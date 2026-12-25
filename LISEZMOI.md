@@ -50,8 +50,35 @@ Pour Godot, dans `scripts/godot/`. Essayés avec la 4.7.2, sans image.
 | `maillage_ombre.gd` | Maillage d'ombre pour les modèles faits par le code | `MaillageOmbre.pose(maille)` |
 | `maillage_ombre_controle.gd` | Contrôle le précédent | `godot --headless --path PROJET -s res://maillage_ombre_controle.gd` |
 
-## Notre avant / après
-Mesuré par nous, le 24/12/2026, sur un jeu Godot 4.7.2 qui charge toute une ville. Portable : 6 cœurs, carte graphique mobile de milieu de gamme. Fixe : 4 cœurs, carte de bureau rapide. Médiane de trois passages, sauf mention. Chaque chiffre a été mesuré par son auteur sur sa partie, avant de tout réunir : la page sera mise à jour à la fin du développement du jeu, avec le gain réel.
+## Mise à jour du 26/12/2026 : ce que ça a donné en vrai
+Deux jours de développement après l'adoption du skill, sur le même jeu. Relevé par `ou-passe-le-temps.py` dans **290 journaux d'agents** : 169 avant, 121 après.
+
+| | Avant | Après | Écart |
+|---|---|---|---|
+| Durée moyenne d'un essai, file comprise | 81 s | 55 s | **32 % de moins** |
+| Part du temps passée dans les essais | 44 % | 21 % | **deux fois moins** |
+| Nombre d'essais lancés | 2 978 | 3 131 | on n'a pas contrôlé moins |
+| Heures d'essais | 67,0 h | 47,8 h | 19 h de moins, pour 153 essais de plus |
+| Part du temps à attendre sans rien faire | 24 % | 25 % | **aucun gain** |
+| Essai médian | 3,3 s | 6,6 s | **plus long** |
+
+À la durée moyenne d'avant, les 3 131 essais auraient pris 70 h au lieu de 48 : environ **22 h d'essais évitées, cumulées sur tous les agents** (ils travaillent en parallèle : ce n'est pas 22 h à la montre).
+
+Ce n'est pas une expérience contrôlée : le travail n'était pas le même avant et après. L'attente, elle, n'a pas bougé : c'est le prochain chantier.
+
+**Quatre méthodes nouvelles**
+
+| Méthode | Avant | Après | Preuve |
+|---|---|---|---|
+| Marquer au lieu d'explorer, tous les toits d'un quartier | environ 2 h 14 | 143 s | avant extrapolé, après mesuré une fois |
+| Changer un script dans le jeu ouvert, d'une machine à l'autre | fermer, rouvrir (28 s jusqu'au joueur), revenir sur place | 13 s, sans quitter sa place | un passage de chaque |
+| Régler un geste sur un petit morceau du vrai décor | une photo, un cas | 90 cas et 5 réglages en 50 s | mesuré, pas de « avant » chiffré |
+| Une scène filmée par six caméras à la fois | six rendus | un rendu de 3 min | gain non mesuré |
+
+Et une boîte dans le jeu : le joueur écrit ce qui ne va pas, l'agent reçoit la phrase avec la photo de ce qu'il regarde, corrige, et le jeu change sous ses yeux. Tout est dans [en-direct.md](fr/dev-rapide/references/en-direct.md).
+
+## Notre avant / après, essai par essai
+Mesuré par nous, le 24/12/2026, sur un jeu Godot 4.7.2 qui charge toute une ville. Portable : 6 cœurs, carte graphique mobile de milieu de gamme. Fixe : 4 cœurs, carte de bureau rapide. Médiane de trois passages, sauf mention. Chaque chiffre a été mesuré par son auteur sur sa partie, avant de tout réunir. Le bilan complet viendra à la fin du développement du jeu.
 
 | Quoi | Avant | Après | Machine |
 |---|---|---|---|

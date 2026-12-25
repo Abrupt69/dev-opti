@@ -50,8 +50,35 @@ For Godot, in `scripts/godot/`. Tried with 4.7.2, headless.
 | `maillage_ombre.gd` | Shadow mesh for models built by code | `MaillageOmbre.pose(mesh)` |
 | `maillage_ombre_controle.gd` | Checks the previous one | `godot --headless --path PROJECT -s res://maillage_ombre_controle.gd` |
 
-## Our before / after
-Measured by us on 24 December 2026, on a Godot 4.7.2 game that loads a whole city. Laptop: 6 cores, mid-range mobile graphics card. Desktop: 4 cores, fast desktop graphics card. Median of three runs unless stated. Each figure was measured by its author on their own part, before everything was merged: this page will be updated at the end of the game's development, with the real gain.
+## Update, 2026-12-26: what it gave in real work
+Two days of development after adopting the skill, on the same game. Read by `ou-passe-le-temps.py` in **290 agent logs**: 169 before, 121 after.
+
+| | Before | After | Difference |
+|---|---|---|---|
+| Average length of a test, queue included | 81 s | 55 s | **32% less** |
+| Share of time spent in tests | 44% | 21% | **halved** |
+| Number of tests run | 2,978 | 3,131 | we did not check less |
+| Hours of tests | 67.0 h | 47.8 h | 19 h less, for 153 more tests |
+| Share of time waiting and doing nothing | 24% | 25% | **no gain** |
+| Median test | 3.3 s | 6.6 s | **longer** |
+
+At the old average, the 3,131 tests would have taken 70 h instead of 48: about **22 h of tests avoided, summed over all agents** (they work in parallel: this is not 22 h on the clock).
+
+This is not a controlled experiment: the work was not the same before and after. Waiting did not move at all: that is the next thing to fix.
+
+**Four new methods**
+
+| Method | Before | After | Evidence |
+|---|---|---|---|
+| Mark instead of exploring, all the roofs of a district | about 2 h 14 | 143 s | before extrapolated, after measured once |
+| Change a script in the open game, from one machine to another | close, reopen (28 s until the player stands), walk back | 13 s, without moving | one run of each |
+| Tune a movement on a small piece of the real scenery | one picture, one case | 90 cases and 5 settings in 50 s | measured, no figure for "before" |
+| One scene filmed by six cameras at once | six renders | one 3-minute render | gain not measured |
+
+And a box inside the game: the player types what is wrong, the agent receives the sentence with a picture of the view, fixes it, and the game changes before their eyes. All in [en-direct.md](en/dev-rapide/references/en-direct.md).
+
+## Our before / after, test by test
+Measured by us on 24 December 2026, on a Godot 4.7.2 game that loads a whole city. Laptop: 6 cores, mid-range mobile graphics card. Desktop: 4 cores, fast desktop graphics card. Median of three runs unless stated. Each figure was measured by its author on their own part, before everything was merged. The full report will come at the end of the game's development.
 
 | What | Before | After | Machine |
 |---|---|---|---|

@@ -13,6 +13,8 @@ The loop, in this order:
 5. **Keep or undo.** No proven gain: undo it and say so.
 6. **Measure again**, or stop (see "When to stop").
 
+**Code first, reinforce afterwards.** Before starting a loop of tests, training or agents, write as a rule what is already known. The loop only fixes the rest, with a number of rounds set beforehand. Three rounds without progress: the rule is wrong, revise it (case 7).
+
 ## What we never give up
 - No test removed, emptied or made more tolerant to save time. Count the checks before and after: same number.
 - Whoever writes the fix does not edit the test that judges it. If the test is wrong, say so and fix it separately.
@@ -79,6 +81,13 @@ For reference: across 55 agents on a game project, about 75% of the time went to
 - **Application**: a tax calculation changed: its test, then cart and invoice, then the series.
 - **Pitfall**: forgetting a neighbour. Find it by looking at who uses the changed file, not from memory. `--stop` is never used for the delivery series.
 
+### Case 7. Exploring to discover what the data already says
+- **Sign**: a long computation tries thousands of cases (passages, drops, holds, combinations) although the shape or the rule is known.
+- **Do**: read the data once into a grid, set one **mark** per rule, simulate only a sample to check. Mark, do not erase.
+- **Game**: where to walk, fall, hold on, take cover. All the roofs of a district: 143 s, instead of about 2 h 14 (extrapolated).
+- **Application**: each person's rights read from the roles table, then a few accounts tried.
+- **Pitfall**: a wrong rule is wrong everywhere at once. Compare with a part already explored, put faults back, walk a real body. Method and evidence: [marquer.md](references/marquer.md).
+
 ## 3. Prove the gain
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/scripts/avant-apres.py" --avant "COMMANDE" --apres "COMMANDE" --sortie-identique --lancements 200 --minutes 30
@@ -122,6 +131,10 @@ Separately, `atelier-objet.py` shows an object made of cubes from four angles, w
 ## Sheets to read only if needed
 - **Godot** project (it has a `project.godot`): read the sheet for your problem, not all four. [Startup](references/godot-ouverture.md), [graphics](references/godot-graphismes.md), [crowds and physics](references/godot-foule-physique.md), [tests](references/godot-essais.md).
 - **Building** a building, an object, a weapon or a vehicle: [modeliser.md](references/modeliser.md).
+- **Computing** passages, holds, cover: [marquer.md](references/marquer.md).
+- **Tuning a movement** that fails depending on the place: [petit-morceau.md](references/petit-morceau.md).
+- **Too many copies, or someone tries while you fix**: [en-direct.md](references/en-direct.md). One folder, throwaway copies, files reloaded without closing the program, requests typed in the game.
+- **Finding the defects** of an animation, a contact or a cutscene: [plusieurs-cameras.md](references/plusieurs-cameras.md).
 
 ## Real gains, on a Godot game that loads a city
 Medians, same test results on both sides. Measured by the author of each part, before everything was merged; the last row, on the merged version. The real gain will be measured at the end of development. Another project will gain more or less: measure, do not promise these figures.

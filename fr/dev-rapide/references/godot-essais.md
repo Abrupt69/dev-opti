@@ -116,7 +116,7 @@ XDG_DATA_HOME="$ESSAI_DOSSIER" python3 deja-bon.py saut --dep jeu --dep essais -
 ```
 
 ## Les outils de `scripts/godot/`
-Tous ont tourné avec la 4.7.2 sous Linux, sans image. Un fichier `.gd` qui porte un `class_name`, copié dans un projet, demande un `--import` ou un `preload`.
+Tous ont tourné avec la 4.7.2 sous Linux, sans image (`six_vues.gd` aussi avec image). Un fichier `.gd` qui porte un `class_name`, copié dans un projet, demande un `--import` ou un `preload`.
 
 | Outil | Sert à | Limite |
 |---|---|---|
@@ -124,6 +124,9 @@ Tous ont tourné avec la 4.7.2 sous Linux, sans image. Un fichier `.gd` qui port
 | `duree_scripts.gd` | temps de compilation, scripts cassés | sans exécution |
 | `banc_jolt.gd` | plancher de la physique seule | sol vide, boîtes, pas de contact entre corps |
 | `mesure_images.gd` | médiane, 99 %, pire image, carte, triangles, pipelines | colonnes « carte », triangles et pipelines jamais vues avec une vraie image |
+| `six_vues.gd` | la même prise filmée par six caméras, côte à côte, pour trouver les défauts : [plusieurs-cameras.md](plusieurs-cameras.md) | six fois plus à dessiner ; personnages à mettre dans le groupe « vues » |
+| `en_direct.gd` | dans le jeu : boîte de dialogue, rechargement des scripts et shaders, retour arrière. `load("…/en_direct.gd").pour(self)` dans la scène de départ, éteint sans `--en-direct=<dossier>` | essayé dans un vrai jeu ; ni textures, ni sons, ni programme exporté |
+| `essai_en_direct.gd` | modèle : changer un script et un shader pendant que ça tourne ([en-direct.md](en-direct.md)) | écrit dans `mort.gd` et `lum.gdshader`, à fournir ; mini-projet seulement |
 | `profil_essai.gd` | image réduite pour les essais | aspect et temps gagné pas vérifiés à l'écran |
 | `maillage_ombre.gd` et `maillage_ombre_controle.gd` | maillage d'ombre pour les modèles faits par le code | gain sur la carte non mesuré |
 

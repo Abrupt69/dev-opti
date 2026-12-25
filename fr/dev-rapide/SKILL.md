@@ -1,6 +1,6 @@
 ---
 name: dev-rapide
-description: Raccourcit la boucle « je modifie, j'essaie, je recommence » d'un projet, sans rien contrôler de moins. À charger quand les essais ou le démarrage sont trop longs, quand on rejoue des essais pour rien, quand des agents attendent ou se gênent, avant de lancer une longue série d'essais ou un long calcul, quand il faut prouver un gain avant / après, ou quand on entend « c'est trop long », « accélère le développement », « optimise les tests ». Vaut pour tout langage. Contient des scripts prêts à l'emploi (où part le temps, essai déjà bon, file d'attente, essais en parallèle, comparaison avant / après, contrôle des outils). Sur un projet Godot, charger aussi pour une ouverture lente, une image saccadée, une foule ou une physique trop lourde, des essais sans image. Contient une fiche pour modéliser bâtiments, objets, armes et véhicules du grossier vers le détail. Pas pour chercher la cause d'une panne.
+description: Raccourcit la boucle « je modifie, j'essaie, je recommence » d'un projet, sans rien contrôler de moins. À charger quand les essais ou le démarrage sont trop longs, quand on rejoue des essais pour rien, quand des agents attendent ou se gênent, avant de lancer une longue série d'essais ou un long calcul, quand il faut prouver un gain avant / après, ou quand on entend « c'est trop long », « accélère le développement », « optimise les tests ». Vaut pour tout langage. Contient des scripts prêts à l'emploi (où part le temps, essai déjà bon, file d'attente, essais en parallèle, comparaison avant / après, contrôle des outils). Sur un projet Godot, charger aussi pour une ouverture lente, une image saccadée, une foule ou une physique trop lourde, des essais sans image. Contient aussi la méthode « marquer au lieu d'explorer » (passages, chutes, prises, abris lus dans les données). Contient une fiche pour modéliser bâtiments, objets, armes et véhicules du grossier vers le détail. Pas pour chercher la cause d'une panne.
 ---
 
 # Développer plus vite, sans rien contrôler de moins
@@ -12,6 +12,8 @@ La boucle, dans cet ordre :
 4. **Prouver** : plus rapide que l'écart entre passages, et même résultat.
 5. **Garder ou annuler.** Pas de gain prouvé : on annule et on le dit.
 6. **Mesurer encore**, ou s'arrêter (voir « Quand s'arrêter »).
+
+**Coder d'abord, renforcer ensuite.** Avant de lancer une boucle d'essais, d'apprentissage ou d'agents, écrire en règle ce qu'on sait déjà. La boucle ne corrige que le reste, avec une limite de tours fixée avant. Trois tours sans progrès : la règle est fausse, la revoir au lieu de continuer (cas 7).
 
 ## Ce qu'on ne sacrifie jamais
 - Aucun essai supprimé, vidé ou rendu plus tolérant pour gagner du temps. Compter les contrôles avant et après : même nombre.
@@ -57,6 +59,8 @@ Repère : sur 55 agents d'un projet de jeu, environ 75 % du temps partait à att
 - **Jeu** : un geste s'essaie sur un sol vide, une rue dans son morceau de ville.
 - **Application** : une règle de calcul s'essaie sans serveur ni navigateur ; un écran, avec de fausses données.
 - **Piège** : bon tout seul, faux dans l'ensemble (mur proche, autres corps, vraies données). Un passage dans le vrai lieu reste obligatoire avant de livrer.
+- **Vu chez nous** : une sauvegarde bonne aux 51 contrôles de son décor d'essai ne démarrait jamais dans la vraie ville, car elle cherchait le joueur avant qu'il soit posé. Garder **un** essai qui suit tout le parcours par le vrai menu : ouvrir, agir, enregistrer, quitter, reprendre.
+- **Réunir tôt** : une commande refait une copie jetable avec toutes les pièces, dans l'ordre de pose. Les pièces bonnes seules se gênent ; mieux vaut le voir avant de toucher au projet.
 
 ### Cas 4. Un seul essai à la fois
 - **Signe** : la file est longue alors que des cœurs et de la mémoire sont libres.
@@ -78,6 +82,13 @@ Repère : sur 55 agents d'un projet de jeu, environ 75 % du temps partait à att
 - **Jeu** : une marche d'escalier changée : cet escalier, puis le trajet entier, puis la série.
 - **Application** : un calcul de taxe changé : son essai, puis panier et facture, puis la série.
 - **Piège** : oublier un voisin. Le chercher par qui utilise le fichier changé, pas de mémoire. `--stop` ne sert jamais pour la série de livraison.
+
+### Cas 7. On explore pour découvrir ce que les données disent déjà
+- **Signe** : un long calcul essaie des milliers de cas (passages, chutes, prises, combinaisons) alors que la forme ou la règle est connue.
+- **Faire** : lire les données une fois en grille, poser une **marque** par règle, ne simuler qu'un échantillon pour vérifier. Marquer, ne pas effacer : les comportements choisissent ensuite parmi les marques.
+- **Jeu** : où marcher, tomber, s'accrocher, s'abriter. Tous les toits d'un quartier : 143 s, au lieu d'environ 2 h 14 (extrapolé).
+- **Application** : les droits de chacun lus dans la table des rôles, puis quelques comptes essayés, au lieu de rejouer chaque parcours.
+- **Piège** : une règle fausse se trompe partout à la fois. Comparer à une partie déjà explorée, remettre des fautes, faire passer un vrai corps. Méthode, preuves et idée pour les mouvements : [marquer.md](references/marquer.md).
 
 ## 3. Prouver le gain
 ```bash
@@ -119,6 +130,10 @@ Python 3.8 ou plus, sans dépendance, essayés sous Linux seulement. `--help` do
 
 ## Fiches à lire seulement si besoin
 - Projet **Godot** (un fichier `project.godot`) : lire la fiche du problème, pas les quatre. [Ouverture](references/godot-ouverture.md), [graphismes](references/godot-graphismes.md), [foule et physique](references/godot-foule-physique.md), [essais](references/godot-essais.md).
+- **Calculer** des passages, des prises, des abris, ou préparer des mouvements : [marquer.md](references/marquer.md).
+- **Régler un geste** qui rate selon l'endroit (grimpe, prise, abri) : [petit-morceau.md](references/petit-morceau.md).
+- **Trop de copies, ou quelqu'un essaie pendant qu'on corrige** : [en-direct.md](references/en-direct.md). Un seul dossier, copies jetables, fichiers rechargés sans fermer le programme.
+- **Trouver les défauts** d'une animation, d'un contact ou d'une cinématique : [plusieurs-cameras.md](references/plusieurs-cameras.md). La scène se joue une fois, six caméras la filment côte à côte.
 - **Fabriquer** un bâtiment, un objet, une arme ou un véhicule : [modeliser.md](references/modeliser.md).
 
 ## Gains réels, sur un jeu Godot qui charge une ville

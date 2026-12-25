@@ -126,6 +126,9 @@ All of them have run with 4.7.2 on Linux, without rendering. A `.gd` file that c
 | `mesure_images.gd` | median, 99%, worst frame, graphics card, triangles, pipelines | "carte" (graphics card), triangles and pipelines columns never seen with real rendering |
 | `profil_essai.gd` | reduced image for tests | look and time saved not checked on screen |
 | `maillage_ombre.gd` and `maillage_ombre_controle.gd` | shadow mesh for models built by code | gain on the graphics card not measured |
+| `six_vues.gd` | the same take filmed by six cameras, side by side, to find defects: [plusieurs-cameras.md](plusieurs-cameras.md) | six times more to draw |
+| `en_direct.gd` | inside the game: dialog box, reload of scripts and shaders, undo. `load("…/en_direct.gd").pour(self)` in the first scene, off without `--en-direct=<folder>` | tried in a real game; no textures, sounds or exported program |
+| `essai_en_direct.gd` | example: change a script and a shader while running ([en-direct.md](en-direct.md)) | small project only |
 
 ## Sources
 4.7 documentation (docs.godotengine.org/en/4.7, CC BY 3.0): command_line_tutorial, general_optimization. 4.7.2 code (github.com/godotengine/godot, MIT): main.cpp, os.cpp. Ideas for the method: Aureliolo/gdharness (MIT), gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0), google/benchmark (Apache-2.0). Options checked against `--help` from 4.7.2.
